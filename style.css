@@ -1,0 +1,375 @@
+:root {
+  color-scheme: light;
+  --canvas: #f9fbfd;
+  --ink: #0c2139;
+  --secondary: #485e72;
+  --line: #cdd9e5;
+  --focus: #155eb0;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  font-family: "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: .22em;
+}
+
+a:hover {
+  text-decoration-thickness: .13em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+[tabindex="-1"]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  top: .75rem;
+  left: .75rem;
+  padding: .6rem 1rem;
+  color: white;
+  background: var(--ink);
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.frame {
+  width: min(81rem, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+
+.site-header {
+  min-height: 6rem;
+  padding-block: 1.25rem;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-name {
+  display: grid;
+  gap: .05rem;
+  width: fit-content;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.site-name strong {
+  font-size: 1.25rem;
+  letter-spacing: -.035em;
+}
+
+.site-name span {
+  color: var(--secondary);
+  font-size: .875rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 2.75rem;
+  font-size: .95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.landing {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-logo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-logo img {
+  position: absolute;
+  top: 49%;
+  left: 83%;
+  width: min(64vw, 80rem);
+  height: auto;
+  transform: translate(-74.67%, -50.67%);
+  opacity: .20;
+}
+
+.landing-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.hero {
+  padding-block: clamp(3rem, 8vh, 6rem);
+}
+
+.hero-text {
+  max-width: 46rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.9rem, 5.15vw, 5rem);
+  font-weight: 660;
+  line-height: 1.025;
+  letter-spacing: -.048em;
+}
+
+.hero-text p {
+  margin: 1.5rem 0 1.75rem;
+  color: var(--secondary);
+  font-size: clamp(1.075rem, 1.5vw, 1.3125rem);
+  line-height: 1.5;
+}
+
+.email-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.3rem;
+  padding: .78rem 1.05rem .82rem 1.15rem;
+  min-height: 3.25rem;
+  color: white;
+  background: var(--ink);
+  border-radius: .32rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.email-button:hover {
+  background: #193958;
+}
+
+.open-app-icon {
+  position: relative;
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.open-app-icon::before, .open-app-icon::after {
+  content: "";
+  position: absolute;
+}
+
+.open-app-icon::before {
+  inset: .23rem .23rem 0 0;
+  border: 1.5px solid currentColor;
+  border-radius: .18rem;
+  clip-path: polygon(0 0, 45% 0, 45% 55%, 100% 55%, 100% 100%, 0 100%);
+}
+
+.open-app-icon::after {
+  top: 0;
+  right: 0;
+  width: .68rem;
+  height: .68rem;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  border-top-right-radius: .11rem;
+  background: linear-gradient(135deg, transparent 44%, currentColor 44% 56%, transparent 56%);
+}
+
+.email-address {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--secondary);
+  font-size: .95rem;
+  font-weight: 550;
+}
+
+.legal-data dt {
+  color: var(--secondary);
+  font-size: .875rem;
+}
+
+.legal-data dd {
+  margin: .2rem 0 0;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+address {
+  font-style: normal;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 2rem;
+  margin-top: auto;
+  padding-block: 1rem 1.25rem;
+  color: var(--secondary);
+  font-size: .875rem;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem 1.4rem;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+.site-footer a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.landing .site-footer {
+  border-top: 1px solid var(--line);
+}
+
+.legal-main {
+  padding-block: clamp(1.25rem, 4vw, 3.25rem) 3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.legal-content {
+  max-width: 43rem;
+}
+
+.legal-content h1 {
+  margin: .7rem 0 1rem;
+  font-size: clamp(1.6rem, 7.45vw, 4rem);
+  overflow-wrap: anywhere;
+}
+
+.legal-intro {
+  color: var(--secondary);
+}
+
+.legal-content section {
+  margin-top: 2rem;
+}
+
+.legal-content h2, .legal-content h3 {
+  margin: 0 0 .45rem;
+  line-height: 1.25;
+}
+
+.legal-content h2 {
+  font-size: 1.35rem;
+  letter-spacing: -.025em;
+}
+
+.legal-content h3 {
+  font-size: 1.05rem;
+}
+
+.legal-content p {
+  margin: 0 0 .8rem;
+}
+
+.legal-content address + p {
+  margin-top: .8rem;
+}
+
+.legal-data {
+  display: grid;
+  gap: .85rem;
+  margin: 0;
+}
+
+@media (max-width: 53rem) {
+  .landing .site-header, .landing .site-footer, .landing .site-footer nav {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .landing-main {
+    justify-content: center;
+  }
+
+  .hero {
+    width: 100%;
+    padding-block: 2.5rem 3.1rem;
+    text-align: center;
+  }
+
+  .hero-text {
+    margin-inline: auto;
+  }
+
+  .hero-logo {
+    position: static;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+
+  .hero-logo img {
+    position: static;
+    width: min(58%, 12.5rem);
+    transform: none;
+    opacity: .93;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 10.1vw, 4.35rem);
+  }
+
+  .desktop-break {
+    display: none;
+  }
+
+  .hero-text p {
+    max-width: 33ch;
+    margin: 1.25rem auto 1.4rem;
+  }
+
+  .email-address {
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 37rem) {
+  .site-header {
+    min-height: 5.25rem;
+  }
+
+  .site-name span {
+    font-size: .8125rem;
+  }
+}
